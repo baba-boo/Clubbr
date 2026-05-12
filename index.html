@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Is it Friday?</title>
+    <style>
+      :root {
+        --bg: #0f1115;
+        --text: #e8eaed;
+        --accent: #7c9cff;
+        --accent-hover: #9bb4ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: #ff2222;
+        font-size: 2.3rem;
+        font-weight: bold;
+      }
+ 
+
+      button {
+        padding: 0.85rem 1.75rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--bg);
+        background: var(--accent);
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.15s spring-effect, transform 2s ease;
+      }
+
+      button:hover {
+        background: var(--accent-hover);
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+
+      #answer {
+        margin-top: 1.5rem;
+        min-height: 2rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+        transition: color 5s spring-effect;
+      }
+
+      #answer.yes {
+        color: #6ee7a8;
+      }
+
+      #answer.no {
+        color: #ffee00;
+      }
+    </style>
+  </head>
+  <body>
+    <button type="button" id="check">Is it Friday?</button>
+    <p id="answer" aria-live="polite"></p>
+
+    <script>
+      const answer = document.getElementById("answer");
+      const check = document.getElementById("check");
+
+      check.addEventListener("click", () => {
+        const isFriday = new Date().getDay() === 5;
+        answer.textContent = isFriday ? "yes!" : "no :(";
+        answer.className = isFriday ? "yes" : "no";
+      });
+    </script>
+  </body>
+</html>

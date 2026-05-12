@@ -1,0 +1,138 @@
+/**
+ * Klúbbr design tokens — mirrors design-system/tokens.json
+ * Naming: --klubbr-{category}-{...}
+ */
+
+:root {
+  /* Color — brand */
+  --klubbr-color-brand-primary: #7c5cff;
+  --klubbr-color-brand-secondary: #4b3d91;
+  --klubbr-color-brand-accent: #b497ff;
+
+  /* Color — background */
+  --klubbr-color-bg-primary: #0a0a0f;
+  --klubbr-color-bg-secondary: #14141c;
+  --klubbr-color-bg-elevated: #1d1d28;
+  --klubbr-color-border: #2b2b38;
+
+  /* Color — text */
+  --klubbr-color-text-primary: #f4f4f7;
+  --klubbr-color-text-secondary: #a2a2b5;
+  --klubbr-color-text-disabled: #676778;
+
+  /* Color — status */
+  --klubbr-color-status-success: #3ddc97;
+  --klubbr-color-status-error: #ff5d73;
+  --klubbr-color-status-warning: #ffb84d;
+  --klubbr-color-status-info: #5da9ff;
+
+  /* Gradients */
+  --klubbr-gradient-primary-ambient: linear-gradient(
+    135deg,
+    #7c5cff 0%,
+    #4b3d91 100%
+  );
+  --klubbr-gradient-ticket-premium: linear-gradient(
+    135deg,
+    #b497ff 0%,
+    #7c5cff 100%
+  );
+  --klubbr-gradient-organizer-ticket: linear-gradient(
+    135deg,
+    #ffd76a 0%,
+    #ffb347 100%
+  );
+
+  /* Typography — font stacks (web-safe; add self-hosted fonts when licensed) */
+  --klubbr-font-family-headings: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --klubbr-font-family-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --klubbr-font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+
+  --klubbr-font-weight-regular: 400;
+  --klubbr-font-weight-medium: 500;
+  --klubbr-font-weight-semibold: 600;
+  --klubbr-font-weight-bold: 700;
+
+  /* Typography — scale (size / weight / line-height) */
+  --klubbr-text-h1-size: 40px;
+  --klubbr-text-h1-weight: 700;
+  --klubbr-text-h1-line-height: 48px;
+
+  --klubbr-text-h2-size: 32px;
+  --klubbr-text-h2-weight: 700;
+  --klubbr-text-h2-line-height: 40px;
+
+  --klubbr-text-h3-size: 24px;
+  --klubbr-text-h3-weight: 600;
+  --klubbr-text-h3-line-height: 32px;
+
+  --klubbr-text-h4-size: 20px;
+  --klubbr-text-h4-weight: 600;
+  --klubbr-text-h4-line-height: 28px;
+
+  --klubbr-text-body-large-size: 18px;
+  --klubbr-text-body-large-weight: 400;
+  --klubbr-text-body-large-line-height: 28px;
+
+  --klubbr-text-body-size: 16px;
+  --klubbr-text-body-weight: 400;
+  --klubbr-text-body-line-height: 24px;
+
+  --klubbr-text-small-size: 14px;
+  --klubbr-text-small-weight: 400;
+  --klubbr-text-small-line-height: 20px;
+
+  --klubbr-text-caption-size: 12px;
+  --klubbr-text-caption-weight: 500;
+  --klubbr-text-caption-line-height: 16px;
+
+  /* Spacing — base 4px */
+  --klubbr-space-base: 4px;
+  --klubbr-space-xs: 4px;
+  --klubbr-space-sm: 8px;
+  --klubbr-space-md: 16px;
+  --klubbr-space-lg: 24px;
+  --klubbr-space-xl: 32px;
+  --klubbr-space-2xl: 40px;
+  --klubbr-space-3xl: 48px;
+  --klubbr-space-4xl: 64px;
+
+  /* Radius */
+  --klubbr-radius-small: 10px;
+  --klubbr-radius-button: 14px;
+  --klubbr-radius-card: 20px;
+  --klubbr-radius-modal: 28px;
+  --klubbr-radius-ticket-card: 32px;
+
+  /* Shadow / elevation */
+  --klubbr-shadow-1: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --klubbr-shadow-2: 0 8px 24px rgba(124, 92, 255, 0.18);
+  --klubbr-shadow-3: 0 12px 40px rgba(124, 92, 255, 0.28);
+
+  /* Motion */
+  --klubbr-motion-duration-fast: 150ms;
+  --klubbr-motion-duration-standard: 250ms;
+  --klubbr-motion-duration-slow: 400ms;
+  --klubbr-motion-easing-default: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout — mobile */
+  --klubbr-layout-mobile-columns: 4;
+  --klubbr-layout-mobile-outer-padding: 16px;
+  --klubbr-layout-mobile-max-content-width: 480px;
+  --klubbr-layout-mobile-gutter: 16px;
+
+  /* Layout — desktop */
+  --klubbr-layout-desktop-columns: 12;
+  --klubbr-layout-desktop-max-width: 1440px;
+  --klubbr-layout-desktop-gutter: 24px;
+
+  /* Breakpoints (for JS / container queries docs; use in media queries as needed) */
+  --klubbr-breakpoint-mobile-small: 320px;
+  --klubbr-breakpoint-mobile: 390px;
+  --klubbr-breakpoint-tablet: 768px;
+  --klubbr-breakpoint-desktop: 1024px;
+  --klubbr-breakpoint-large-desktop: 1440px;
+}
