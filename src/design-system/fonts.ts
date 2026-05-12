@@ -10,6 +10,5 @@ export const fontFamilies = {
   },
   mono: {
     regular: 'JetBrainsMono_400Regular',
-    medium: 'JetBrainsMono_500Medium',
   },
 } as const;

@@ -12,7 +12,7 @@ export type KlubbrTextProps = TextProps & {
 
 function fontFamilyForVariant(variant: TextVariant, mono: boolean): string {
   if (mono) {
-    return variant === 'caption' ? fontFamilies.mono.medium : fontFamilies.mono.regular;
+    return fontFamilies.mono.regular;
   }
   const t = typography[variant];
   switch (t.fontWeight) {
