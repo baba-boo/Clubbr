@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -42,18 +42,28 @@ export function KlubbrButton({
 }: KlubbrButtonProps) {
   const s = SIZE_MAP[size];
   const scale = useSharedValue(1);
+  /** True only after press-in applied the shrink (avoids press-out animating when disabled / no shrink). */
+  const pressEngagedRef = useRef(false);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
   }));
 
+  useEffect(() => {
+    if (!disabled) return;
+    pressEngagedRef.current = false;
+    scale.value = withTiming(1, { duration: timingFast.duration, easing: easingPremium });
+  }, [disabled]);
+
   const handlePressIn = () => {
-    if (!disabled) {
-      scale.value = withTiming(0.98, { duration: timingFast.duration, easing: easingPremium });
-    }
+    if (disabled) return;
+    pressEngagedRef.current = true;
+    scale.value = withTiming(0.98, { duration: timingFast.duration, easing: easingPremium });
   };
 
   const handlePressOut = () => {
+    if (!pressEngagedRef.current) return;
+    pressEngagedRef.current = false;
     scale.value = withTiming(1, { duration: timingFast.duration, easing: easingPremium });
   };
 

@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -25,27 +25,45 @@ export function KlubbrCard({
   const [pressed, setPressed] = useState(false);
   const scale = useSharedValue(1);
   const translateY = useSharedValue(0);
+  /** True only after press-in started the lift (mirrors Button pressEngagedRef). */
+  const pressEngagedRef = useRef(false);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }, { translateY: translateY.value }],
   }));
 
+  useEffect(() => {
+    if (onPress) return;
+    pressEngagedRef.current = false;
+    setPressed(false);
+    scale.value = withTiming(1, {
+      duration: timingFast.duration,
+      easing: easingPremium,
+    });
+    translateY.value = withTiming(0, {
+      duration: timingFast.duration,
+      easing: easingPremium,
+    });
+  }, [onPress]);
+
   const handlePressIn = () => {
-    if (onPress) {
-      setPressed(true);
-      scale.value = withTiming(0.98, {
-        duration: timingFast.duration,
-        easing: easingPremium,
-      });
-      translateY.value = withTiming(-2, {
-        duration: timingFast.duration,
-        easing: easingPremium,
-      });
-    }
+    if (!onPress) return;
+    pressEngagedRef.current = true;
+    setPressed(true);
+    scale.value = withTiming(0.98, {
+      duration: timingFast.duration,
+      easing: easingPremium,
+    });
+    translateY.value = withTiming(-2, {
+      duration: timingFast.duration,
+      easing: easingPremium,
+    });
   };
 
   const handlePressOut = () => {
     setPressed(false);
+    if (!pressEngagedRef.current) return;
+    pressEngagedRef.current = false;
     scale.value = withTiming(1, {
       duration: timingFast.duration,
       easing: easingPremium,
